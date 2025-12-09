@@ -1,0 +1,26 @@
+name: Lighthouse PR Check
+
+# La acción se ejecuta cada vez que se abre, se actualiza o se sincroniza un Pull Request.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  
+jobs:
+  lighthouse_audit:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Recupera el código (Checkout)
+      - uses: actions/checkout@v4
+
+      # 2. Ejecuta el Bot de Lighthouse (Lighthouse Check Action)
+      - name: Lighthouse Audit and PR Comment
+        uses: foo-software/lighthouse-check-action@v12 # La acción simple que queremos usar
+        with:
+          # ¡IMPORTANTE! Reemplaza esta URL con la URL del entorno de prueba de tu código (staging)
+          urls: 'https://shop.polymer-project.org/' 
+          
+          # Esto le dice al bot que use el token predeterminado para comentar en el PR.
+          githubToken: ${{ secrets.GITHUB_TOKEN }}
+          
+          # Puedes especificar qué puntuación debe alcanzar para que la prueba pase.
+          # minAutopassScores: '{"performance": 90, "accessibility": 100}'
